@@ -1,6 +1,6 @@
 ---
 name: 'Shoko Relay'
-githubRepository: 'natyusha/ShokoRelay.bundle'
+githubRepository: 'natyusha/ShokoRelay'
 images:
   - url: '/images/downloads/programs-plugins/shokorelay-library.jpg'
     alt: 'Shoko Relay - Library'
@@ -14,9 +14,9 @@ images:
     alt: 'Shoko Relay - Recommended'
 resources:
   - name: 'GitHub'
-    url: 'https://github.com/natyusha/ShokoRelay.bundle/'
+    url: 'https://github.com/natyusha/ShokoRelay/'
   - name: 'Docs'
-    url: 'https://docs.shokoanime.com/plex/configuring-shoko-relay'
+    url: 'https://docs.shokoanime.com/plex/installing-shoko-relay'
   - name: 'Changelog'
     url: 'https://docs.shokoanime.com/changelog/shoko-relay'
   - name: 'Discord'
@@ -24,14 +24,13 @@ resources:
 downloads:
   - text: 'Stable Build'
     links:
-      - name: 'Plex'
-        url: 'https://github.com/natyusha/ShokoRelay.bundle/releases/latest'
+      - name: 'Plugin'
+        url: 'https://github.com/natyusha/ShokoRelay/releases/latest'
 ---
 
-Shoko Relay is a legacy Plex agent and scanner that allows you to integrate your series and movies into a single library, all
-managed through Shoko. This tool simplifies the organization of your media collection, enabling a seamless experience by
-combining everything in one place. With Shoko Relay, you can easily manage your entire media library, benefiting from
-Shoko's robust management features while keeping your collection organized and accessible anywhere.
+Shoko Relay is a Shoko Server plugin that acts as a Custom Metadata Provider for Plex Media Server.
+Built as the modern successor to the legacy ShokoRelay.bundle scanner/agent, it leverages Plex's modern metadata provider architecture alongside an
+automated Virtual File System (VFS) to support any file or directory organization while integrating TV series, specials, and movies into a single library.
 
-For information on the difference between Shoko Relay and Shoko Metadata,
-check the [Shoko Docs](https://docs.shokoanime.com/plex/installing-agents-scanners)
+In addition to high-performance metadata matching and automated Plex library synchronization, Shoko Relay includes bi-directional watched-state and rating synchronization,
+an embedded web dashboard for automated maintenance and full AnimeThemes integration (video extra linking, Theme.mp3 background audio generation, and a standalone WebM video player).
