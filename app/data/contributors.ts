@@ -520,4 +520,14 @@ export const contributors: ContributorsProps[] = [
     avatar_url: 'https://avatars.githubusercontent.com/u/1770937?v=4',
     url: 'https://github.com/Victor9401',
   },
+  {
+    name: 'erri120',
+    avatar_url: 'https://avatars.githubusercontent.com/u/16577545?v=4',
+    url: 'https://github.com/erri120',
+  },
+  {
+    name: 'Kristijan1001',
+    avatar_url: 'https://avatars.githubusercontent.com/u/24441639?v=4',
+    url: 'https://github.com/Kristijan1001',
+  },
 ];
