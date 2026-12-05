@@ -1,0 +1,84 @@
+---
+title: "Shoko Version 6.0.1 Released"
+quick: "Shoko Server 6.0.1, Web UI 2.6.1 and Shokofin 6.1.1: fixes for what you reported after 6.0, an airing schedule, and recovery from a corrupted database."
+image: "shoko-version-6-0-1.jpg"
+date: "2026-12-05"
+tags: [ "Shoko Server", "Web UI", "Shokofin" ]
+devs: [ "Avael", "Cazzar", "erri120", "Kristijan1001", "Mik1ll", "Revam" ]
+---
+
+Thank you to everyone who upgraded to Shoko 6.0 since last week and told us what broke! Today we're releasing
+**Shoko Server 6.0.1**, **Web UI 2.6.1** and **Shokofin 6.1.1** together, with fixes for most of what you reported, a
+security fix, a new airing schedule in the Web UI, and a way for the server to recover from a corrupted SQLite database.
+
+**Update all three together.** Shokofin 6.1.1 works with Shoko Server 5.3.3 and 6.0.1, but not with 6.0.0: exporting
+your watch data to Shoko Server 6 needs a fix that's only in 6.0.1. If you're still on 5.3.3, update Shokofin first and
+the server after, as with 6.1.0.
+
+## Web UI: An Airing Schedule, and Plugins When You Need Them
+
+Web UI 2.6.1 adds a **Schedule** section next to your collection, showing what airs when, season by season.
+
+It also makes plugins easier to manage when it matters most:
+
+- **After a failed start**, when a plugin keeps the server from starting, you can now disable, update or uninstall it
+  right from the Web UI instead of through the API.
+- **The first-run setup** has a plugins step, so you can install the plugins you want before your first import.
+- **Plugin repositories** can be turned on and off, and the default ones you removed can be brought back. The Shoko
+  Community Repository is off until you turn it on.
+- **A plugin's settings** open from its cog in Plugin Management.
+
+Filters also keep the OR between conditions when you edit a saved filter, and conditions on characters, creators and
+names can now be given a value.
+
+## Shokofin: Your Seasons Are Safe Again
+
+If you use Shokofin with Shoko Server 6 and have "Add Missing Metadata" turned off, Shokofin counted every season with
+files as empty and removed those seasons on each scan, and Jellyfin deleted their episodes with them. Shokofin 6.1.1
+fixes that, thanks to **@Kristijan1001**, who found and fixed it in their first contribution. Your files on disk were
+never touched; after updating, a library scan adds the seasons back.
+
+Shokofin 6.1.1 also:
+
+- exports your watch data to Shoko Server 6 again,
+- notices when Shoko Server was upgraded from 5.3.3 to 6.0 while Jellyfin was running, without a restart,
+- keeps your local alternate versions when merging versions on Jellyfin 12,
+- and shows newly imported files without having to clear the plugin cache.
+
+## Security
+
+Any signed-in user could change the server-wide Plex library and server picks of the bundled Legacy Plex plugin. Only
+admins can now. A big thank you again to **@kats1123** for reporting it responsibly. See the
+[security advisory](https://github.com/ShokoAnime/ShokoServer/security/advisories/GHSA-cm5q-38wm-q234) for details.
+
+## Recovering From a Corrupted Database
+
+A SQLite database can be damaged by a full disk, a crash or a failing drive. When Shoko Server 6.0.1 finds damage while
+it's running, it now turns the database read-only instead of writing more damage into it, and repairs it on the next
+start: it salvages every row it can read, rebuilds the database, and keeps the original files as they were.
+
+## Fixes
+
+Files that showed up in the file search with no series or episodes get their links back, preferred posters mixed up by
+the 6.0 upgrade are repaired, and renamer settings are carried over from 5.x by name. Metadata matching handles earlier
+seasons better, files that auto-management finds redundant are deleted and not just forgotten, and a long list of
+smaller problems with managed folders, groups and the MyList sync are fixed. Thanks also to **@erri120** for their first
+contribution!
+
+## Additional Changes
+
+Not everything made it into this blog post, so check out the GitHub releases for
+[Shoko Server](https://github.com/ShokoAnime/ShokoServer/releases/tag/v6.0.1),
+the [Web UI](https://github.com/ShokoAnime/Shoko-WebUI/releases/tag/v2.6.1) and
+[Shokofin](https://github.com/ShokoAnime/Shokofin/releases/tag/v6.1.1), or our changelogs for
+[Shoko Server](https://docs.shokoanime.com/changelog/shoko-server),
+the [Web UI](https://docs.shokoanime.com/changelog/shoko-webui) and
+[Shokofin](https://docs.shokoanime.com/changelog/shokofin) for all the details.
+
+## Get Shoko Version 6.0.1 Now
+
+To download the latest release, head over to our [Downloads Page](https://shokoanime.com/downloads/), or grab it from
+the [GitHub release](https://github.com/ShokoAnime/ShokoServer/releases/tag/v6.0.1). Shokofin updates through Jellyfin's
+plugin catalog; see [our docs](https://docs.shokoanime.com/jellyfin/installing-shokofin) if you haven't set it up yet.
+
+If you haven't yet, come say hi on our community [Discord server](https://discord.gg/vpeHDsg). Happy organizing!
